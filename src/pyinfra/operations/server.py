@@ -1505,8 +1505,13 @@ def security_limit(
 
     line_format = f"{domain}\t{limit_type}\t{item}\t{value}"
 
+    # ``\*`` is a literal ``*`` both to grep/sed and to the ``--diff`` preview
+    domain_match = domain.replace("*", r"\*")
+    # grep and sed read this as a basic regex, where ``+`` is a literal plus sign
+    space = "[[:space:]][[:space:]]*"
+
     yield from files.line._inner(
         path="/etc/security/limits.conf",
-        line=f"^{domain}[[:space:]]+{limit_type}[[:space:]]+{item}",
+        line=f"^{domain_match}{space}{limit_type}{space}{item}",
         replace=line_format,
     )

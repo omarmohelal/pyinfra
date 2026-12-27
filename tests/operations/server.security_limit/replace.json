@@ -1,0 +1,18 @@
+{
+    "kwargs": {
+        "domain": "*",
+        "limit_type": "soft",
+        "item": "nofile",
+        "value": 2048
+    },
+    "facts": {
+        "files.FindInFile": {
+            "extended_regex=False, interpolate_variables=False, path=/etc/security/limits.conf, pattern=^\\*[[:space:]][[:space:]]*soft[[:space:]][[:space:]]*nofile.*$": [
+                "*\tsoft\tnofile\t1024"
+            ]
+        }
+    },
+    "commands": [
+        "sed -i.a-timestamp 's/^\\*[[:space:]][[:space:]]*soft[[:space:]][[:space:]]*nofile.*$/*\tsoft\tnofile\t2048/' /etc/security/limits.conf && rm -f /etc/security/limits.conf.a-timestamp"
+    ]
+}
