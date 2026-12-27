@@ -304,7 +304,10 @@ def modprobe(module: str, present=True, force=False):
         return list(filter(predicate, t2)), list(filterfalse(predicate, t1))
 
     modules = host.get_fact(KernelModules)
-    present_mods, missing_mods = partition(lambda mod: mod in modules, list_value)
+    # The kernel lists modules with underscores, modprobe also accepts dashes
+    present_mods, missing_mods = partition(
+        lambda mod: mod in modules or mod.replace("-", "_") in modules, list_value
+    )
 
     force_args: list[str] = ["-f"] if force else []
 

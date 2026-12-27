@@ -1,0 +1,14 @@
+{
+    "args": ["br-netfilter"],
+    "kwargs": {
+        "present": false
+    },
+    "facts": {
+        "server.KernelModules": {
+            "br_netfilter": {}
+        }
+    },
+    "commands": [
+        "modprobe -r -a br-netfilter"
+    ]
+}

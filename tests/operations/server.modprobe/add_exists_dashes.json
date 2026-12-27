@@ -1,0 +1,10 @@
+{
+    "args": ["br-netfilter"],
+    "facts": {
+        "server.KernelModules": {
+            "br_netfilter": {}
+        }
+    },
+    "commands": [],
+    "noop_description": "module br-netfilter is loaded"
+}
