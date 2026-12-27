@@ -1,0 +1,17 @@
+args:
+  - date +\%F \$HOME
+kwargs:
+  cron_name: dated
+  special_time: "@daily"
+  interpolate_variables: true
+facts:
+  crontab.Crontab:
+    user=None:
+      date:
+        special_time: "@weekly"
+        comments:
+          - "# pyinfra-name=dated"
+commands:
+  - crontab -l > _tempfile_
+  - sed -i.a-timestamp "s/.*date.*/@daily date +\\\\%F \$HOME/" _tempfile_ && rm -f _tempfile_.a-timestamp
+  - crontab _tempfile_

@@ -185,6 +185,14 @@ def crontab(
                 existing_crontab_command != command,
             ),
         ):
+            # sed reads backslashes in a replacement as escapes, so double them to keep
+            # them (cron needs ``\%`` for a literal ``%``)
+            if interpolate_variables:
+                # The shell reads them too, except before ``$`` and backticks, where the
+                # backslash is the way to stop the expansion
+                new_crontab_line = re.sub(r"\\(?![$`])", r"\\\\\\\\", new_crontab_line)
+            else:
+                new_crontab_line = new_crontab_line.replace("\\", "\\\\")
             if not exists_name and cron_name:
                 new_crontab_line = f"{name_comment}\\n{new_crontab_line}"
             edit_commands.append(
